@@ -74,3 +74,5 @@ export * from './hooks'
 export * from './lib/utils'
 export * from './lib/highlighter'
 export * from './themes/theme-provider'
+
+export * from './lib/ai'
