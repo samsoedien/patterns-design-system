@@ -46,7 +46,7 @@ const itemVariants = cva(
       size: {
         default: "cuoio:gap-2.5 cuoio:px-3 cuoio:py-2.5",
         sm: "cuoio:gap-2.5 cuoio:px-3 cuoio:py-2.5",
-        xs: "cuoio:gap-2.5 cuoio:px-2.5 cuoio:py-2 cuoio:in-data-[slot=dropdown-menu-content]:p-0",
+        xs: "cuoio:gap-2.5 cuoio:px-2.5 cuoio:py-2 cuoio:in-data-[slot=dropdown-menu-content]:p-0 cuoio:in-data-[slot=menu-content]:p-0",
       },
     },
     defaultVariants: {
