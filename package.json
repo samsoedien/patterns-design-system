@@ -11,6 +11,11 @@
   "types": "./lib/types/index.d.ts",
   "exports": {
     ".": {
+      "common": {
+        "types": "./lib/types/compact.d.ts",
+        "import": "./lib/esm/compact.js",
+        "require": "./lib/cjs/compact.js"
+      },
       "types": "./lib/types/index.d.ts",
       "import": "./lib/esm/index.js",
       "require": "./lib/cjs/index.js"
