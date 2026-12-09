@@ -120,11 +120,7 @@ export function ThemeProvider({
 
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.repeat) {
-        return
-      }
-
-      if (event.metaKey || event.ctrlKey || event.altKey) {
+      if (event.repeat || event.metaKey || event.ctrlKey || !event.altKey) {
         return
       }
 
@@ -132,7 +128,7 @@ export function ThemeProvider({
         return
       }
 
-      if (event.key.toLowerCase() !== 'd') {
+      if (event.code !== 'KeyD') {
         return
       }
 
