@@ -138,12 +138,12 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={carouselRef}
-      className="cuoio:overflow-hidden"
+      className="cuoio:h-full cuoio:overflow-hidden"
       data-slot="carousel-content"
     >
       <div
         className={cn(
-          "cuoio:flex",
+          "cuoio:flex cuoio:h-full",
           orientation === "horizontal" ? "cuoio:-ms-4" : "cuoio:-mt-4 cuoio:flex-col",
           className
         )}
