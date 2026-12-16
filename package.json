@@ -69,6 +69,7 @@
     "@tiptap/react": "^3.33.1",
     "@tiptap/starter-kit": "^3.33.1",
     "@tiptap/suggestion": "^3.33.1",
+    "@xyflow/react": "^13.1.0",
     "ai": "^7.0.183",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
