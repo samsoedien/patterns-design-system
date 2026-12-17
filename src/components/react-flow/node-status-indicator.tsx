@@ -1,42 +1,35 @@
-import { type ReactNode } from "react";
-import { LoaderCircle } from "lucide-react";
+import { type ReactNode } from 'react'
 
-import { cn } from "@/lib/utils";
+import { LoaderCircle } from 'lucide-react'
 
-export type NodeStatus = "loading" | "success" | "error" | "initial";
+import { cn } from '@/lib/utils'
 
-export type NodeStatusVariant = "overlay" | "border";
+export type NodeStatus = 'loading' | 'success' | 'error' | 'initial'
+
+export type NodeStatusVariant = 'overlay' | 'border'
 
 export type NodeStatusIndicatorProps = {
-  status?: NodeStatus;
-  variant?: NodeStatusVariant;
-  children: ReactNode;
-};
+  status?: NodeStatus
+  variant?: NodeStatusVariant
+  children: ReactNode
+}
 
-export const SpinnerLoadingIndicator = ({
-  children,
-}: {
-  children: ReactNode;
-}) => {
+export const SpinnerLoadingIndicator = ({ children }: { children: ReactNode }) => {
   return (
     <div className="cuoio:relative">
       <StatusBorder className="cuoio:border-blue-700/40">{children}</StatusBorder>
 
-      <div className="cuoio:bg-background/50 cuoio:backdrop-blur-xs cuoio:absolute cuoio:inset-0 cuoio:z-50 cuoio:rounded-[9px]" />
+      <div className="cuoio:absolute cuoio:inset-0 cuoio:z-50 cuoio:rounded-[9px] cuoio:bg-background/50 cuoio:backdrop-blur-xs" />
       <div className="cuoio:absolute cuoio:inset-0 cuoio:z-50">
         <span className="cuoio:absolute cuoio:start-[calc(50%-1.25rem)] cuoio:top-[calc(50%-1.25rem)] cuoio:inline-block cuoio:h-10 cuoio:w-10 cuoio:animate-ping cuoio:rounded-full cuoio:bg-blue-700/20" />
 
         <LoaderCircle className="cuoio:absolute cuoio:start-[calc(50%-0.75rem)] cuoio:top-[calc(50%-0.75rem)] cuoio:size-6 cuoio:animate-spin cuoio:text-blue-700" />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export const BorderLoadingIndicator = ({
-  children,
-}: {
-  children: ReactNode;
-}) => {
+export const BorderLoadingIndicator = ({ children }: { children: ReactNode }) => {
   return (
     <>
       <div className="cuoio:absolute cuoio:-start-px cuoio:-top-px cuoio:h-[calc(100%+2px)] cuoio:w-[calc(100%+2px)]">
@@ -63,51 +56,43 @@ export const BorderLoadingIndicator = ({
       </div>
       {children}
     </>
-  );
-};
+  )
+}
 
-const StatusBorder = ({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) => {
+const StatusBorder = ({ children, className }: { children: ReactNode; className?: string }) => {
   return (
     <>
       <div
         className={cn(
-          "cuoio:absolute cuoio:-start-px cuoio:-top-px cuoio:h-[calc(100%+2px)] cuoio:w-[calc(100%+2px)] cuoio:rounded-[9px] cuoio:border-2",
+          'cuoio:absolute cuoio:-start-px cuoio:-top-px cuoio:h-[calc(100%+2px)] cuoio:w-[calc(100%+2px)] cuoio:rounded-[9px] cuoio:border-2',
           className,
         )}
       />
       {children}
     </>
-  );
-};
+  )
+}
 
 export const NodeStatusIndicator = ({
   status,
-  variant = "border",
+  variant = 'border',
   children,
 }: NodeStatusIndicatorProps) => {
   switch (status) {
-    case "loading":
+    case 'loading':
       switch (variant) {
-        case "overlay":
-          return <SpinnerLoadingIndicator>{children}</SpinnerLoadingIndicator>;
-        case "border":
-          return <BorderLoadingIndicator>{children}</BorderLoadingIndicator>;
+        case 'overlay':
+          return <SpinnerLoadingIndicator>{children}</SpinnerLoadingIndicator>
+        case 'border':
+          return <BorderLoadingIndicator>{children}</BorderLoadingIndicator>
         default:
-          return <>{children}</>;
+          return <>{children}</>
       }
-    case "success":
-      return (
-        <StatusBorder className="cuoio:border-emerald-600">{children}</StatusBorder>
-      );
-    case "error":
-      return <StatusBorder className="cuoio:border-red-400">{children}</StatusBorder>;
+    case 'success':
+      return <StatusBorder className="cuoio:border-emerald-600">{children}</StatusBorder>
+    case 'error':
+      return <StatusBorder className="cuoio:border-red-400">{children}</StatusBorder>
     default:
-      return <>{children}</>;
+      return <>{children}</>
   }
-};
+}

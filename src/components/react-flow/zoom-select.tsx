@@ -1,13 +1,8 @@
-"use client";
+'use client'
 
-import { useCallback } from "react";
-import {
-  Panel,
-  useReactFlow,
-  useOptionsStore,
-  useShallow,
-  type PanelProps,
-} from "@xyflow/react";
+import { useCallback } from 'react'
+
+import { Panel, type PanelProps, useOptionsStore, useReactFlow, useShallow } from '@xyflow/react'
 
 import {
   Select,
@@ -15,55 +10,48 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/select'
+import { cn } from '@/lib/utils'
 
-export function ZoomSelect({
-  className,
-  ...props
-}: Omit<PanelProps, "children">) {
-  const { zoomTo, fitView } = useReactFlow();
+export function ZoomSelect({ className, ...props }: Omit<PanelProps, 'children'>) {
+  const { zoomTo, fitView } = useReactFlow()
 
   const handleZoomChange = useCallback(
     (value: string | null) => {
       if (!value) return
-      if (value === "best-fit") {
-        fitView();
+      if (value === 'best-fit') {
+        fitView()
       } else {
-        const zoomValue = parseFloat(value);
+        const zoomValue = parseFloat(value)
         if (!isNaN(zoomValue)) {
-          zoomTo(zoomValue);
+          zoomTo(zoomValue)
         }
       }
     },
     [fitView, zoomTo],
-  );
+  )
 
   const zoomLevels = useOptionsStore(
     useShallow((state) => {
-      const { minZoom, maxZoom } = state;
-      const levels = [];
-      const zoomIncrement = 50;
+      const { minZoom, maxZoom } = state
+      const levels = []
+      const zoomIncrement = 50
 
-      for (
-        let i = Math.ceil(minZoom * 100);
-        i <= Math.floor(maxZoom * 100);
-        i += zoomIncrement
-      ) {
-        levels.push((i / 100).toString());
+      for (let i = Math.ceil(minZoom * 100); i <= Math.floor(maxZoom * 100); i += zoomIncrement) {
+        levels.push((i / 100).toString())
       }
 
-      return levels;
+      return levels
     }),
-  );
+  )
 
   return (
     <Panel
-      className={cn("cuoio:bg-primary-foreground cuoio:text-foreground cuoio:flex", className)}
+      className={cn('cuoio:flex cuoio:bg-primary-foreground cuoio:text-foreground', className)}
       {...props}
     >
       <Select onValueChange={handleZoomChange}>
-        <SelectTrigger className="cuoio:bg-primary-foreground cuoio:w-[140px]">
+        <SelectTrigger className="cuoio:w-[140px] cuoio:bg-primary-foreground">
           <SelectValue placeholder="Zoom" />
         </SelectTrigger>
         <SelectContent>
@@ -77,5 +65,5 @@ export function ZoomSelect({
         </SelectContent>
       </Select>
     </Panel>
-  );
+  )
 }
