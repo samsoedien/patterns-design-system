@@ -3,10 +3,13 @@ import { type HandleProps, Position } from '@xyflow/react'
 import { BaseHandle } from '@/components/react-flow/base-handle'
 
 const wrapperClassNames: Record<Position, string> = {
-  [Position.Top]: 'flex-col-reverse left-1/2 -translate-y-full -translate-x-1/2',
-  [Position.Bottom]: 'flex-col left-1/2 translate-y-[10px] -translate-x-1/2',
-  [Position.Left]: 'flex-row-reverse top-1/2 -translate-x-full -translate-y-1/2',
-  [Position.Right]: 'top-1/2 -translate-y-1/2 translate-x-[10px]',
+  [Position.Top]:
+    'cuoio:flex-col-reverse cuoio:left-1/2 cuoio:-translate-y-full cuoio:-translate-x-1/2',
+  [Position.Bottom]:
+    'cuoio:flex-col cuoio:left-1/2 cuoio:translate-y-[10px] cuoio:-translate-x-1/2',
+  [Position.Left]:
+    'cuoio:flex-row-reverse cuoio:top-1/2 cuoio:-translate-x-full cuoio:-translate-y-1/2',
+  [Position.Right]: 'cuoio:top-1/2 cuoio:-translate-y-1/2 cuoio:translate-x-[10px]',
 }
 
 export function ButtonHandle({
@@ -21,8 +24,8 @@ export function ButtonHandle({
   return (
     <BaseHandle position={position} id={props.id} {...props}>
       {showButton && (
-        <div className={`absolute flex items-center ${wrapperClassName} pointer-events-none`}>
-          <div className={`bg-gray-300 ${vertical ? 'h-10 w-px' : 'h-px w-10'}`} />
+        <div className={`cuoio:absolute cuoio:flex cuoio:items-center ${wrapperClassName} cuoio:pointer-events-none`}>
+          <div className={`cuoio:bg-gray-300 ${vertical ? 'cuoio:h-10 cuoio:w-px' : 'cuoio:h-px cuoio:w-10'}`} />
           <div className="cuoio:nodrag cuoio:nopan cuoio:pointer-events-auto">{children}</div>
         </div>
       )}

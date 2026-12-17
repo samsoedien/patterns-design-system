@@ -48,7 +48,7 @@ export type DatabaseSchemaTableRowProps = {
 }
 
 export const DatabaseSchemaTableRow = ({ children, className }: DatabaseSchemaTableRowProps) => {
-  return <TableRow className={`relative text-xs ${className || ''}`}>{children}</TableRow>
+  return <TableRow className={`cuoio:relative cuoio:text-xs ${className || ''}`}>{children}</TableRow>
 }
 
 /* DATABASE SCHEMA TABLE CELL ------------------------------------------------- */
