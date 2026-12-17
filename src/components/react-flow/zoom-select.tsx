@@ -10,7 +10,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from '@/components/ui/mira/select'
 import { cn } from '@/lib/utils'
 
 export function ZoomSelect({ className, ...props }: Omit<PanelProps, 'children'>) {

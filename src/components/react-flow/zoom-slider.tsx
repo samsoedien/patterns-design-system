@@ -3,8 +3,8 @@
 import { Panel, type PanelProps, useOptionsStore, useReactFlow, useViewport } from '@xyflow/react'
 import { Maximize, Minus, Plus } from 'lucide-react'
 
-import { Button } from '@/components/ui/button'
-import { Slider } from '@/components/ui/slider'
+import { Button } from '@/components/ui/mira/button'
+import { Slider } from '@/components/ui/mira/slider'
 import { cn } from '@/lib/utils'
 
 export function ZoomSlider({

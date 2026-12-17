@@ -15,7 +15,7 @@ import {
   useViewportStore,
 } from '@xyflow/react'
 
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/mira/toggle-group'
 
 export const ViewportLogger = () => {
   const viewport = useViewportStore(

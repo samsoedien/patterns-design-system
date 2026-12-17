@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react'
 
 import { BaseNode, BaseNodeContent, BaseNodeHeader } from '@/components/react-flow/base-node'
-import { TableBody, TableCell, TableRow } from '@/components/ui/table'
+import { TableBody, TableCell, TableRow } from '@/components/ui/mira/table'
 
 /* DATABASE SCHEMA NODE HEADER ------------------------------------------------ */
 /**
