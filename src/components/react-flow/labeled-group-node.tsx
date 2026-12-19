@@ -35,19 +35,19 @@ export function GroupNode({ label, position, ...props }: GroupNodeProps) {
   const getLabelClassName = (position?: PanelPosition) => {
     switch (position) {
       case 'top-left':
-        return 'rounded-br-sm'
+        return 'cuoio:rounded-br-sm'
       case 'top-center':
-        return 'rounded-b-sm'
+        return 'cuoio:rounded-b-sm'
       case 'top-right':
-        return 'rounded-bl-sm'
+        return 'cuoio:rounded-bl-sm'
       case 'bottom-left':
-        return 'rounded-tr-sm'
+        return 'cuoio:rounded-tr-sm'
       case 'bottom-right':
-        return 'rounded-tl-sm'
+        return 'cuoio:rounded-tl-sm'
       case 'bottom-center':
-        return 'rounded-t-sm'
+        return 'cuoio:rounded-t-sm'
       default:
-        return 'rounded-br-sm'
+        return 'cuoio:rounded-br-sm'
     }
   }
 
@@ -56,7 +56,7 @@ export function GroupNode({ label, position, ...props }: GroupNodeProps) {
       className="cuoio:bg-opacity-50 cuoio:h-full cuoio:overflow-hidden cuoio:rounded-sm cuoio:bg-white"
       {...props}
     >
-      <Panel className="cuoio:m-0 cuoio:p-0" position={position}>
+      <Panel className="cuoio:m-0 cuoio:p-0" position={position} style={{ margin: 0, padding: 0 }}>
         {label && <GroupNodeLabel className={getLabelClassName(position)}>{label}</GroupNodeLabel>}
       </Panel>
     </BaseNode>
