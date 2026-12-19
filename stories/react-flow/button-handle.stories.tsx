@@ -1,7 +1,6 @@
-import { Plus } from 'lucide-react'
-import { type ConnectionState, Position, useConnection } from '@xyflow/react'
-
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { type ConnectionState, Position, useConnection } from '@xyflow/react'
+import { Plus } from 'lucide-react'
 
 import { BaseNode, BaseNodeContent } from '@/components/react-flow/base-node'
 import { ButtonHandle } from '@/components/react-flow/button-handle'

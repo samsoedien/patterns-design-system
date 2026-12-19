@@ -1,13 +1,7 @@
 import { memo } from 'react'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  Handle,
-  type Node,
-  type NodeProps,
-  Position,
-  useReactFlow,
-} from '@xyflow/react'
+import { Handle, type Node, type NodeProps, Position, useReactFlow } from '@xyflow/react'
 
 import { BaseNode, BaseNodeContent } from '@/components/react-flow/base-node'
 import { DataEdge } from '@/components/react-flow/data-edge'
