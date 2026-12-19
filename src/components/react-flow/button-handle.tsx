@@ -24,8 +24,12 @@ export function ButtonHandle({
   return (
     <BaseHandle position={position} id={props.id} {...props}>
       {showButton && (
-        <div className={`cuoio:absolute cuoio:flex cuoio:items-center ${wrapperClassName} cuoio:pointer-events-none`}>
-          <div className={`cuoio:bg-gray-300 ${vertical ? 'cuoio:h-10 cuoio:w-px' : 'cuoio:h-px cuoio:w-10'}`} />
+        <div
+          className={`cuoio:absolute cuoio:flex cuoio:items-center ${wrapperClassName} cuoio:pointer-events-none`}
+        >
+          <div
+            className={`cuoio:bg-gray-300 ${vertical ? 'cuoio:h-10 cuoio:w-px' : 'cuoio:h-px cuoio:w-10'}`}
+          />
           <div className="cuoio:nodrag cuoio:nopan cuoio:pointer-events-auto">{children}</div>
         </div>
       )}
