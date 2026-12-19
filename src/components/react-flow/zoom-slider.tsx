@@ -55,10 +55,10 @@ export function ZoomSlider({
       </div>
       <Button
         className={cn(
-          'cuoio:tabular-nums',
+          'cuoio:text-[10px] cuoio:tabular-nums',
           orientation === 'horizontal'
             ? 'cuoio:w-[140px] cuoio:min-w-10'
-            : 'cuoio:h-[40px] cuoio:w-[40px]',
+            : 'cuoio:h-[28px] cuoio:w-[28px]',
         )}
         variant="ghost"
         onClick={() => zoomTo(1, { duration: 300 })}
