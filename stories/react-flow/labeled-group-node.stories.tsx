@@ -19,7 +19,7 @@ const defaultNodes: Node[] = [
   {
     id: '1',
     position: { x: 200, y: 200 },
-    data: { label: 'Group Node' },
+    data: { label: 'Group' },
     width: 380,
     height: 200,
     type: 'labeledGroupNode',

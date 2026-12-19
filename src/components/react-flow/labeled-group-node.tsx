@@ -53,7 +53,7 @@ export function GroupNode({ label, position, ...props }: GroupNodeProps) {
 
   return (
     <BaseNode
-      className="cuoio:bg-opacity-50 cuoio:h-full cuoio:overflow-hidden cuoio:rounded-sm cuoio:bg-white"
+      className="cuoio:h-full cuoio:overflow-hidden cuoio:rounded-sm cuoio:bg-card"
       {...props}
     >
       <Panel className="cuoio:m-0 cuoio:p-0" position={position} style={{ margin: 0, padding: 0 }}>
