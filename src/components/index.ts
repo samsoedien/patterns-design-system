@@ -70,6 +70,8 @@ export * from './kibo-ui/cursor'
 export * from './kibo-ui/editor'
 export * from './kibo-ui/tree'
 
+export * from './reui/stepper'
+
 export * from './react-flow/animated-svg-edge'
 export * from './react-flow/base-handle'
 export * from './react-flow/base-node'
