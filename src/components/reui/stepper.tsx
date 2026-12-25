@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import type { HTMLAttributes, ReactElement } from "react"
+import type { HTMLAttributes, ReactElement } from 'react'
 import {
   Children,
   createContext,
@@ -10,15 +10,15 @@ import {
   useEffect,
   useMemo,
   useState,
-} from "react"
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
+} from 'react'
 
-import { cn } from "cn"
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
+import { cn } from 'cn'
 
 // Types
-type StepperOrientation = "horizontal" | "vertical"
-type StepState = "active" | "completed" | "inactive" | "loading"
+type StepperOrientation = 'horizontal' | 'vertical'
+type StepState = 'active' | 'completed' | 'inactive' | 'loading'
 type StepIndicators = {
   active?: React.ReactNode
   completed?: React.ReactNode
@@ -50,19 +50,17 @@ interface StepItemContextValue {
 }
 
 const StepperContext = createContext<StepperContextValue | undefined>(undefined)
-const StepItemContext = createContext<StepItemContextValue | undefined>(
-  undefined
-)
+const StepItemContext = createContext<StepItemContextValue | undefined>(undefined)
 
 function useStepper() {
   const ctx = useContext(StepperContext)
-  if (!ctx) throw new Error("useStepper must be used within a Stepper")
+  if (!ctx) throw new Error('useStepper must be used within a Stepper')
   return ctx
 }
 
 function useStepItem() {
   const ctx = useContext(StepItemContext)
-  if (!ctx) throw new Error("useStepItem must be used within a StepperItem")
+  if (!ctx) throw new Error('useStepItem must be used within a StepperItem')
   return ctx
 }
 
@@ -78,7 +76,7 @@ function Stepper({
   defaultValue = 1,
   value,
   onValueChange,
-  orientation = "horizontal",
+  orientation = 'horizontal',
   className,
   children,
   indicators = {},
@@ -101,7 +99,7 @@ function Stepper({
       }
       onValueChange?.(step)
     },
-    [value, onValueChange]
+    [value, onValueChange],
   )
 
   const currentStep = value ?? activeStep
@@ -115,16 +113,13 @@ function Stepper({
       stepsCount: Children.toArray(children).filter(
         (child): child is ReactElement =>
           isValidElement(child) &&
-          (child.type as { displayName?: string }).displayName === "StepperItem"
+          (child.type as { displayName?: string }).displayName === 'StepperItem',
       ).length,
       orientation,
       registerTrigger,
-      focusNext: (currentIdx) =>
-        focusTrigger((currentIdx + 1) % triggerNodes.length),
+      focusNext: (currentIdx) => focusTrigger((currentIdx + 1) % triggerNodes.length),
       focusPrev: (currentIdx) =>
-        focusTrigger(
-          (currentIdx - 1 + triggerNodes.length) % triggerNodes.length
-        ),
+        focusTrigger((currentIdx - 1 + triggerNodes.length) % triggerNodes.length),
       focusFirst: () => focusTrigger(0),
       focusLast: () => focusTrigger(triggerNodes.length - 1),
       triggerNodes,
@@ -146,7 +141,7 @@ function Stepper({
         role="tablist"
         aria-orientation={orientation}
         data-slot="stepper"
-        className={cn("cuoio:w-full", className)}
+        className={cn('cuoio:w-full', className)}
         data-orientation={orientation}
         {...props}
       >
@@ -175,26 +170,20 @@ function StepperItem({
   const { activeStep } = useStepper()
 
   const state: StepState =
-    completed || step < activeStep
-      ? "completed"
-      : activeStep === step
-        ? "active"
-        : "inactive"
+    completed || step < activeStep ? 'completed' : activeStep === step ? 'active' : 'inactive'
 
   const isLoading = loading && step === activeStep
 
   return (
-    <StepItemContext.Provider
-      value={{ step, state, isDisabled: disabled, isLoading }}
-    >
+    <StepItemContext.Provider value={{ step, state, isDisabled: disabled, isLoading }}>
       <div
         data-slot="stepper-item"
         className={cn(
-          "cuoio:group/step cuoio:flex cuoio:items-center cuoio:justify-center cuoio:not-last:flex-1 cuoio:group-data-[orientation=horizontal]/stepper-nav:flex-row cuoio:group-data-[orientation=vertical]/stepper-nav:flex-col",
-          className
+          'cuoio:group/step cuoio:flex cuoio:items-center cuoio:justify-center cuoio:not-last:flex-1 cuoio:group-data-[orientation=horizontal]/stepper-nav:flex-row cuoio:group-data-[orientation=vertical]/stepper-nav:flex-col',
+          className,
         )}
         data-state={state}
-        {...(isLoading ? { "data-loading": true } : {})}
+        {...(isLoading ? { 'data-loading': true } : {})}
         {...props}
       >
         {children}
@@ -203,15 +192,9 @@ function StepperItem({
   )
 }
 
-type StepperTriggerProps = useRender.ComponentProps<"button">
+type StepperTriggerProps = useRender.ComponentProps<'button'>
 
-function StepperTrigger({
-  className,
-  children,
-  tabIndex,
-  render,
-  ...props
-}: StepperTriggerProps) {
+function StepperTrigger({ className, children, tabIndex, render, ...props }: StepperTriggerProps) {
   const { state, isLoading } = useStepItem()
   const stepperCtx = useStepper()
   const {
@@ -232,36 +215,33 @@ function StepperTrigger({
   // Register this trigger for keyboard navigation. The button is state, so
   // its index is read as it renders and a new one registers in its place.
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
-  useEffect(
-    () => (button ? registerTrigger(button) : undefined),
-    [button, registerTrigger]
-  )
+  useEffect(() => (button ? registerTrigger(button) : undefined), [button, registerTrigger])
 
   // Find our index among triggers for navigation
   const myIdx = button ? triggerNodes.indexOf(button) : -1
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     switch (e.key) {
-      case "ArrowRight":
-      case "ArrowDown":
+      case 'ArrowRight':
+      case 'ArrowDown':
         e.preventDefault()
         if (myIdx !== -1 && focusNext) focusNext(myIdx)
         break
-      case "ArrowLeft":
-      case "ArrowUp":
+      case 'ArrowLeft':
+      case 'ArrowUp':
         e.preventDefault()
         if (myIdx !== -1 && focusPrev) focusPrev(myIdx)
         break
-      case "Home":
+      case 'Home':
         e.preventDefault()
         if (focusFirst) focusFirst()
         break
-      case "End":
+      case 'End':
         e.preventDefault()
         if (focusLast) focusLast()
         break
-      case "Enter":
-      case " ":
+      case 'Enter':
+      case ' ':
         e.preventDefault()
         setActiveStep(step)
         break
@@ -269,18 +249,18 @@ function StepperTrigger({
   }
 
   const defaultProps = {
-    role: "tab",
+    role: 'tab',
     id,
-    "aria-selected": isSelected,
-    "aria-controls": panelId,
-    tabIndex: typeof tabIndex === "number" ? tabIndex : isSelected ? 0 : -1,
-    "data-slot": "stepper-trigger",
-    "data-state": state,
-    "data-loading": isLoading,
+    'aria-selected': isSelected,
+    'aria-controls': panelId,
+    tabIndex: typeof tabIndex === 'number' ? tabIndex : isSelected ? 0 : -1,
+    'data-slot': 'stepper-trigger',
+    'data-state': state,
+    'data-loading': isLoading,
     className: cn(
-      "focus-visible:border-ring focus-visible:ring-ring/50 inline-flex cursor-pointer items-center outline-none focus-visible:z-10 focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-60",
-      "gap-2.5 rounded-full",
-      className
+      'focus-visible:border-ring focus-visible:ring-ring/50 inline-flex cursor-pointer items-center outline-none focus-visible:z-10 focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-60',
+      'gap-2.5 rounded-full',
+      className,
     ),
     onClick: () => setActiveStep(step),
     onKeyDown: handleKeyDown,
@@ -289,17 +269,14 @@ function StepperTrigger({
   }
 
   return useRender<Record<string, unknown>, HTMLButtonElement>({
-    defaultTagName: "button",
+    defaultTagName: 'button',
     render,
     ref: setButton,
-    props: mergeProps<"button">(defaultProps, props),
+    props: mergeProps<'button'>(defaultProps, props),
   })
 }
 
-function StepperIndicator({
-  children,
-  className,
-}: React.ComponentProps<"div">) {
+function StepperIndicator({ children, className }: React.ComponentProps<'div'>) {
   const { state, isLoading } = useStepItem()
   const { indicators } = useStepper()
 
@@ -308,28 +285,28 @@ function StepperIndicator({
       data-slot="stepper-indicator"
       data-state={state}
       className={cn(
-        "cuoio:border-background cuoio:bg-accent cuoio:text-accent-foreground cuoio:data-[state=completed]:bg-primary cuoio:data-[state=completed]:text-primary-foreground cuoio:data-[state=active]:bg-primary cuoio:data-[state=active]:text-primary-foreground cuoio:relative cuoio:flex cuoio:size-6 cuoio:shrink-0 cuoio:items-center cuoio:justify-center cuoio:overflow-hidden",
-        "cuoio:rounded-full cuoio:text-xs",
-        className
+        'cuoio:relative cuoio:flex cuoio:size-6 cuoio:shrink-0 cuoio:items-center cuoio:justify-center cuoio:overflow-hidden cuoio:border-background cuoio:bg-accent cuoio:text-accent-foreground cuoio:data-[state=active]:bg-primary cuoio:data-[state=active]:text-primary-foreground cuoio:data-[state=completed]:bg-primary cuoio:data-[state=completed]:text-primary-foreground',
+        'cuoio:rounded-full cuoio:text-xs',
+        className,
       )}
     >
       <div className="cuoio:absolute">
         {indicators &&
         ((isLoading && indicators.loading) ||
-          (state === "completed" && indicators.completed) ||
-          (state === "active" && indicators.active) ||
-          (state === "inactive" && indicators.inactive))
+          (state === 'completed' && indicators.completed) ||
+          (state === 'active' && indicators.active) ||
+          (state === 'inactive' && indicators.inactive))
           ? (isLoading && indicators.loading) ||
-            (state === "completed" && indicators.completed) ||
-            (state === "active" && indicators.active) ||
-            (state === "inactive" && indicators.inactive)
+            (state === 'completed' && indicators.completed) ||
+            (state === 'active' && indicators.active) ||
+            (state === 'inactive' && indicators.inactive)
           : children}
       </div>
     </div>
   )
 }
 
-function StepperSeparator({ className }: React.ComponentProps<"div">) {
+function StepperSeparator({ className }: React.ComponentProps<'div'>) {
   const { state } = useStepItem()
 
   return (
@@ -337,45 +314,42 @@ function StepperSeparator({ className }: React.ComponentProps<"div">) {
       data-slot="stepper-separator"
       data-state={state}
       className={cn(
-        "cuoio:bg-muted cuoio:rounded-sm cuoio:m-0.5 cuoio:group-data-[orientation=horizontal]/stepper-nav:h-0.5 cuoio:group-data-[orientation=horizontal]/stepper-nav:flex-1 cuoio:group-data-[orientation=vertical]/stepper-nav:h-12 cuoio:group-data-[orientation=vertical]/stepper-nav:w-0.5",
-        className
+        'cuoio:m-0.5 cuoio:rounded-sm cuoio:bg-muted cuoio:group-data-[orientation=horizontal]/stepper-nav:h-0.5 cuoio:group-data-[orientation=horizontal]/stepper-nav:flex-1 cuoio:group-data-[orientation=vertical]/stepper-nav:h-12 cuoio:group-data-[orientation=vertical]/stepper-nav:w-0.5',
+        className,
       )}
     />
   )
 }
 
-function StepperTitle({ children, className }: React.ComponentProps<"h3">) {
+function StepperTitle({ children, className }: React.ComponentProps<'h3'>) {
   const { state } = useStepItem()
 
   return (
     <h3
       data-slot="stepper-title"
       data-state={state}
-      className={cn("cuoio:text-sm cuoio:leading-none cuoio:font-medium", className)}
+      className={cn('cuoio:text-sm cuoio:leading-none cuoio:font-medium', className)}
     >
       {children}
     </h3>
   )
 }
 
-function StepperDescription({
-  children,
-  className,
-}: React.ComponentProps<"div">) {
+function StepperDescription({ children, className }: React.ComponentProps<'div'>) {
   const { state } = useStepItem()
 
   return (
     <div
       data-slot="stepper-description"
       data-state={state}
-      className={cn("cuoio:text-muted-foreground cuoio:text-sm", className)}
+      className={cn('cuoio:text-sm cuoio:text-muted-foreground', className)}
     >
       {children}
     </div>
   )
 }
 
-function StepperNav({ children, className }: React.ComponentProps<"nav">) {
+function StepperNav({ children, className }: React.ComponentProps<'nav'>) {
   const { activeStep, orientation } = useStepper()
 
   return (
@@ -384,8 +358,8 @@ function StepperNav({ children, className }: React.ComponentProps<"nav">) {
       data-state={activeStep}
       data-orientation={orientation}
       className={cn(
-        "cuoio:group/stepper-nav cuoio:inline-flex cuoio:data-[orientation=horizontal]:w-full cuoio:data-[orientation=horizontal]:flex-row cuoio:data-[orientation=vertical]:flex-col",
-        className
+        'cuoio:group/stepper-nav cuoio:inline-flex cuoio:data-[orientation=horizontal]:w-full cuoio:data-[orientation=horizontal]:flex-row cuoio:data-[orientation=vertical]:flex-col',
+        className,
       )}
     >
       {children}
@@ -393,31 +367,26 @@ function StepperNav({ children, className }: React.ComponentProps<"nav">) {
   )
 }
 
-function StepperPanel({ children, className }: React.ComponentProps<"div">) {
+function StepperPanel({ children, className }: React.ComponentProps<'div'>) {
   const { activeStep } = useStepper()
 
   return (
     <div
       data-slot="stepper-panel"
       data-state={activeStep}
-      className={cn("cuoio:w-full", className)}
+      className={cn('cuoio:w-full', className)}
     >
       {children}
     </div>
   )
 }
 
-interface StepperContentProps extends React.ComponentProps<"div"> {
+interface StepperContentProps extends React.ComponentProps<'div'> {
   value: number
   forceMount?: boolean
 }
 
-function StepperContent({
-  value,
-  forceMount,
-  children,
-  className,
-}: StepperContentProps) {
+function StepperContent({ value, forceMount, children, className }: StepperContentProps) {
   const { activeStep } = useStepper()
   const isActive = value === activeStep
 
@@ -429,7 +398,7 @@ function StepperContent({
     <div
       data-slot="stepper-content"
       data-state={activeStep}
-      className={cn("cuoio:w-full", className, !isActive && forceMount && "cuoio:hidden")}
+      className={cn('cuoio:w-full', className, !isActive && forceMount && 'cuoio:hidden')}
       hidden={!isActive && forceMount}
     >
       {children}

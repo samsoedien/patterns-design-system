@@ -1,4 +1,6 @@
-"use client"
+'use client'
+
+import { CheckIcon, LoaderCircleIcon } from 'lucide-react'
 
 import {
   Stepper,
@@ -11,13 +13,12 @@ import {
   StepperSeparator,
   StepperTitle,
   StepperTrigger,
-} from "@/components/reui/stepper"
-import { CheckIcon, LoaderCircleIcon } from "lucide-react"
+} from '@/components/reui/stepper'
 
 const steps = [
-  { title: "Account", description: "Create your account" },
-  { title: "Profile", description: "Set up your profile" },
-  { title: "Complete", description: "Review and finish" },
+  { title: 'Account', description: 'Create your account' },
+  { title: 'Profile', description: 'Set up your profile' },
+  { title: 'Complete', description: 'Review and finish' },
 ]
 
 export function Pattern() {
@@ -25,12 +26,8 @@ export function Pattern() {
     <Stepper
       defaultValue={2}
       indicators={{
-        completed: (
-          <CheckIcon className="cuoio:size-3.5" />
-        ),
-        loading: (
-          <LoaderCircleIcon className="cuoio:size-3.5 cuoio:animate-spin" />
-        ),
+        completed: <CheckIcon className="cuoio:size-3.5" />,
+        loading: <LoaderCircleIcon className="cuoio:size-3.5 cuoio:animate-spin" />,
       }}
       className="cuoio:w-full cuoio:max-w-md cuoio:space-y-8"
     >
@@ -48,7 +45,7 @@ export function Pattern() {
             </StepperTrigger>
 
             {steps.length > index + 1 && (
-              <StepperSeparator className="cuoio:group-data-[state=completed]/step:bg-primary cuoio:absolute cuoio:inset-x-0 cuoio:top-2.5 cuoio:start-[calc(50%+0.875rem)] cuoio:m-0 cuoio:group-data-[orientation=horizontal]/stepper-nav:w-[calc(100%-2rem+0.225rem)] cuoio:group-data-[orientation=horizontal]/stepper-nav:flex-none" />
+              <StepperSeparator className="cuoio:absolute cuoio:inset-x-0 cuoio:start-[calc(50%+0.875rem)] cuoio:top-2.5 cuoio:m-0 cuoio:group-data-[orientation=horizontal]/stepper-nav:w-[calc(100%-2rem+0.225rem)] cuoio:group-data-[orientation=horizontal]/stepper-nav:flex-none cuoio:group-data-[state=completed]/step:bg-primary" />
             )}
           </StepperItem>
         ))}
