@@ -605,10 +605,10 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean
 }) {
-  // // Random width between 50 to 90%.
-  // const [width] = React.useState(() => {
-  //   return `${Math.floor(Math.random() * 40) + 50}%`
-  // })
+  // Random width between 50 to 90%.
+  const [width] = React.useState(() => {
+    return `${Math.floor(Math.random() * 40) + 50}%`
+  })
 
   return (
     <div
@@ -628,7 +628,7 @@ function SidebarMenuSkeleton({
         data-sidebar="menu-skeleton-text"
         style={
           {
-            // "--skeleton-width": width,
+            "--skeleton-width": width,
           } as React.CSSProperties
         }
       />
@@ -680,7 +680,7 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         className: cn(
-          "cuoio:flex cuoio:h-7 cuoio:min-w-0 cuoio:-translate-x-px rtl:cuoio:translate-x-px cuoio:items-center cuoio:gap-2 cuoio:overflow-hidden cuoio:rounded-md cuoio:px-2 cuoio:text-sidebar-foreground cuoio:ring-sidebar-ring cuoio:outline-hidden cuoio:group-data-[collapsible=icon]:hidden cuoio:hover:bg-sidebar-accent cuoio:hover:text-sidebar-accent-foreground cuoio:focus-visible:ring-2 cuoio:active:bg-sidebar-accent cuoio:active:text-sidebar-accent-foreground cuoio:disabled:pointer-events-none cuoio:disabled:opacity-50 cuoio:aria-disabled:pointer-events-none cuoio:aria-disabled:opacity-50 cuoio:data-[size=md]:text-sm cuoio:data-[size=sm]:text-xs cuoio:data-active:bg-sidebar-accent cuoio:data-active:text-sidebar-accent-foreground cuoio:[&>span:last-child]:truncate cuoio:[&>svg]:size-4 cuoio:[&>svg]:shrink-0 cuoio:[&>svg]:text-sidebar-accent-foreground",
+          "cuoio:flex cuoio:h-7 cuoio:min-w-0 cuoio:-translate-x-px cuoio:rtl:translate-x-px cuoio:items-center cuoio:gap-2 cuoio:overflow-hidden cuoio:rounded-md cuoio:px-2 cuoio:text-sidebar-foreground cuoio:ring-sidebar-ring cuoio:outline-hidden cuoio:group-data-[collapsible=icon]:hidden cuoio:hover:bg-sidebar-accent cuoio:hover:text-sidebar-accent-foreground cuoio:focus-visible:ring-2 cuoio:active:bg-sidebar-accent cuoio:active:text-sidebar-accent-foreground cuoio:disabled:pointer-events-none cuoio:disabled:opacity-50 cuoio:aria-disabled:pointer-events-none cuoio:aria-disabled:opacity-50 cuoio:data-[size=md]:text-sm cuoio:data-[size=sm]:text-xs cuoio:data-active:bg-sidebar-accent cuoio:data-active:text-sidebar-accent-foreground cuoio:[&>span:last-child]:truncate cuoio:[&>svg]:size-4 cuoio:[&>svg]:shrink-0 cuoio:[&>svg]:text-sidebar-accent-foreground",
           className
         ),
       },
