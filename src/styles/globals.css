@@ -133,3 +133,13 @@
     @apply cuoio:font-sans;
   }
 }
+
+/* Necessary for the Base UI drawer to be positioned correctly */
+body {
+  position: relative;
+}
+
+/* Custom override for the toast to be positioned above a blurred backdrop */
+[data-slot='toast-viewport'] {
+  z-index: 100 !important;
+}
